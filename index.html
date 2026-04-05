@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Online Test - Sidhartha Travels</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f2f2f2;
+margin:0;
+padding:0;
+}
+
+#box{
+width:1000px;
+margin:30px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+text-align:center;
+}
+
+.section{
+text-align:left;
+margin-bottom:20px;
+line-height:1.6;
+}
+
+.q{
+margin-top:25px;
+padding:15px;
+border-top:1px solid #ddd;
+}
+
+.option{
+display:block;
+margin:6px 0;
+}
+
+button{
+display:block;
+margin:30px auto;
+padding:12px 25px;
+font-size:16px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="box">
+
+<h2>Case Study: Sidhartha Travels</h2>
+
+<div class="section">
+<b>Directions:</b> Study the given information carefully and answer the questions.
+</div>
+
+<div class="section">
+Sidhartha has decided to start a new company ‘Sidhartha Travels’. He wants to buy some furniture – tables, chairs, air-conditioners. He also wants to buy a few desktops which include monitor, CPU, keyboard and mouse.
+<br><br>
+
+The following cost relationships are given:
+<ul>
+<li>Cost of a mouse = Rs. 1000</li>
+<li>Cost of a table = 13.5 times the cost of a mouse</li>
+<li>Cost of a chair = 3/5 of the cost of a table</li>
+<li>Cost of an air-conditioner = 5 times the cost of a chair</li>
+<li>Cost of a monitor = 20% more than the cost of a chair</li>
+<li>Cost of a CPU = Rs. 1500 more than a table</li>
+<li>Cost of a keyboard = 4 times the cost of a mouse</li>
+</ul>
+</div>
+
+<form id="quizForm">
+
+<div class="q">
+<p><b>1.</b> What will be the total cost of 1 table and 2 chairs together?</p>
+<label class="option"><input type="radio" name="q1" value="23200"> Rs. 23,200</label>
+<label class="option"><input type="radio" name="q1" value="28800"> Rs. 28,800</label>
+<label class="option"><input type="radio" name="q1" value="29700"> Rs. 29,700</label>
+<label class="option"><input type="radio" name="q1" value="24700"> Rs. 24,700</label>
+<label class="option"><input type="radio" name="q1" value="none"> None of these</label>
+</div>
+
+<div class="q">
+<p><b>2.</b> What is the ratio of the cost of a CPU to the total cost of a mouse and a keyboard together?</p>
+<label class="option"><input type="radio" name="q2" value="3:2"> 3 : 2</label>
+<label class="option"><input type="radio" name="q2" value="4:1"> 4 : 1</label>
+<label class="option"><input type="radio" name="q2" value="3:1"> 3 : 1</label>
+<label class="option"><input type="radio" name="q2" value="5:1"> 5 : 1</label>
+<label class="option"><input type="radio" name="q2" value="5:3"> 5 : 3</label>
+</div>
+
+<div class="q">
+<p><b>3.</b> If the cost of a keyboard and a mouse increases by 20% and 15% respectively, what will be the total cost of a desktop (given that the cost of a CPU and a monitor is the same)?</p>
+<label class="option"><input type="radio" name="q3" value="36930"> Rs. 36,930</label>
+<label class="option"><input type="radio" name="q3" value="32640"> Rs. 32,640</label>
+<label class="option"><input type="radio" name="q3" value="34753"> Rs. 34,753</label>
+<label class="option"><input type="radio" name="q3" value="30670"> Rs. 30,670</label>
+<label class="option"><input type="radio" name="q3" value="35425"> Rs. 35,425</label>
+</div>
+
+<div class="q">
+<p><b>4.</b> Sidhartha bought 1 table, 1 chair and 1 desktop. What was the total cost?</p>
+<label class="option"><input type="radio" name="q4" value="53400"> Rs. 53,400</label>
+<label class="option"><input type="radio" name="q4" value="51460"> Rs. 51,460</label>
+<label class="option"><input type="radio" name="q4" value="50640"> Rs. 50,640</label>
+<label class="option"><input type="radio" name="q4" value="55440"> Rs. 55,440</label>
+<label class="option"><input type="radio" name="q4" value="51320"> Rs. 51,320</label>
+</div>
+
+<div class="q">
+<p><b>5.</b> It was initially decided that 4 air conditioners will be installed but later only 3 air conditioners and a fan were installed. If the cost of a fan is 1/10 of an air conditioner, what was the total cost?</p>
+<label class="option"><input type="radio" name="q5" value="129400"> Rs. 1,29,400</label>
+<label class="option"><input type="radio" name="q5" value="124500"> Rs. 1,24,500</label>
+<label class="option"><input type="radio" name="q5" value="125550"> Rs. 1,25,550</label>
+<label class="option"><input type="radio" name="q5" value="124350"> Rs. 1,24,350</label>
+<label class="option"><input type="radio" name="q5" value="125600"> Rs. 1,25,600</label>
+</div>
+
+<button type="button" onclick="submitQuiz()">Submit</button>
+
+</form>
+
+</div>
+
+<script>
+
+const answers={
+q1:"29700",
+q2:"3:1",
+q3:"35425",
+q4:"51460",
+q5:"125550"
+};
+
+function submitQuiz(){
+let score=0;
+for(let q in answers){
+let val=document.querySelector(`input[name=${q}]:checked`);
+if(val && val.value===answers[q]) score++;
+}
+document.body.innerHTML=
+`<h2 style="text-align:center;margin-top:50px;">Test Submitted</h2>
+<h3 style="text-align:center;">Your Score: ${score}/5</h3>`;
+}
+
+</script>
+
+</body>
+</html>
